@@ -29,7 +29,7 @@ public class AuthService {
     public UserResponse register(RegisterUserRequest request) {        
         if (userRepository.existsByUserName(request.username)) {
             throw new WebApplicationException("Username already exists", 400);
-        }
+        }     
 
         User user = new User();
         user.username = request.username.trim().toLowerCase();
